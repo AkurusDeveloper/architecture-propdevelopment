@@ -1,0 +1,14 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+LAYOUT_TOP_DOWN()
+
+Person(owner, "Собственник", "Управляет сервисами через мобильное приложение PropDevelopment.")
+Person(resident, "Жилец", "Использует приложение PropDevelopment для доступа.")
+
+System(propDev, "PropDevelopment", "Платформа управления жилым комплексом.")
+System_Ext(smartHome, "Платформа «Умный дом»", "API для интеграции домофона и шлагбаума.")
+
+Rel(owner, propDev, "Использует через мобильное приложение")
+Rel(resident, propDev, "Использует через мобильное приложение")
+Rel(propDev, smartHome, "Интеграция по API", "HTTPS + OAuth2")
+@enduml
