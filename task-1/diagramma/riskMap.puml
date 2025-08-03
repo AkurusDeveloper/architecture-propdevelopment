@@ -1,0 +1,45 @@
+@startmindmap
+!theme materia
+
+' Основная карта рисков
+* <color:orange>Риски данных</color>
+** <color:blue>Категории данных</color>
+*** <color:green>Публичные данные</color>
+**** <color:red>Риски</color>
+***** <color:red>Искажение данных</color>
+**** <color:gray>Хранилища</color>
+***** <color:gray>Единое хранилище</color>
+***** <color:gray>Физическое хранилище</color>
+*** <color:blue>Внутренние данные</color>
+**** <color:red>Риски</color>
+***** <color:red>Искажение данных</color>
+***** <color:orange>Потеря данных</color>
+**** <color:gray>Хранилища</color>
+***** <color:gray>Единое хранилище</color>
+***** <color:gray>Физическое хранилище</color>
+*** <color:yellow>Конфиденциальные данные</color>
+**** <color:red>Риски</color>
+***** <color:red>Утечка данных</color>
+***** <color:orange>Потеря данных</color>
+**** <color:gray>Хранилища</color>
+***** <color:gray>Единое хранилище</color>
+***** <color:gray>Физическое хранилище</color>
+*** <color:red>Секретные данные</color>
+**** <color:red>Риски</color>
+***** <color:red>Утечка данных</color>
+**** <color:gray>Хранилища</color>
+***** <color:gray>Единое хранилище</color>
+***** <color:gray>Физическое хранилище</color>
+** <color:orange>Общие риски</color>
+*** <color:orange>Некачественные данные</color>
+
+
+legend left
+  <color:green>Зелёный</color> — Публичные данные
+  <color:blue>Синий</color> — Внутренние данные
+  <color:yellow>Жёлтый</color> — Конфиденциальные данные
+  <color:red>Красный</color> — Секретные данные и Риски
+  <color:gray>Серый</color> — Хранилища
+  <color:orange>Оранжевый</color> — Общие риски
+endlegend
+@endmindmap

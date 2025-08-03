@@ -1,0 +1,33 @@
+# Запрещаем весь входящий трафик по умолчанию
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: propdevelopment
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+  ingress: []
+
+---
+# Разрешаем доступ к admin-backend-api только от admin-frontend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: admin-backend-api-allow-from-admin-frontend
+  namespace: propdevelopment
+spec:
+  podSelector:
+    matchLabels:
+      role: admin-backend-api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: admin-frontend
+      ports:
+        - protocol: TCP
+          port: 80

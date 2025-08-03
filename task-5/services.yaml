@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: front-end-service
+  namespace: propdevelopment
+spec:
+  selector:
+    role: frontend
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: back-end-api-service
+  namespace: propdevelopment
+spec:
+  selector:
+    role: backend-api
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-front-end-service
+  namespace: propdevelopment
+spec:
+  selector:
+    role: admin-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-back-end-api-service
+  namespace: propdevelopment
+spec:
+  selector:
+    role: admin-backend-api
+  ports:
+    - port: 80
+      targetPort: 80

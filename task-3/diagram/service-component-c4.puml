@@ -1,0 +1,25 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+LAYOUT_TOP_DOWN()
+
+Person(owner, "Собственник", "Управляет сервисами через мобильное приложение.")
+Person(resident, "Жилец", "Использует приложение для доступа.")
+
+System_Boundary(propDev, "PropDevelopment") {
+    Container(mobileApp, "Мобильное приложение", "iOS/Android", "Доступ к сервисам и «Умному дому».")
+    Container(apiGateway, "API Gateway", "Kong/Nginx", "Маршрутизация и авторизация запросов.")
+    Container(coreBackend, "Core Backend", "Java + Spring Boot", "Бизнес-логика PropDevelopment.")
+    Container(integrationService, "SmartHome Integration Service", "Java + Spring Boot", "Интеграция с «Умным домом» через REST API.")
+    ContainerDb(db, "Database", "PostgreSQL", "Хранит данные пользователей, прав доступа и событий.")
+}
+
+System_Ext(smartHome, "Платформа «Умный дом»", "REST API")
+
+Rel(owner, mobileApp, "Использует")
+Rel(resident, mobileApp, "Использует")
+Rel(mobileApp, apiGateway, "HTTPS + OAuth2")
+Rel(apiGateway, coreBackend, "REST API")
+Rel(coreBackend, db, "SQL")
+Rel(coreBackend, integrationService, "REST API вызовы")
+Rel(integrationService, smartHome, "HTTPS + OAuth2/JWT")
+@enduml
